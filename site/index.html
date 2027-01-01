@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Knigge: Begleiter für Dates und heikle Situationen</title>
+  <meta name="description" content="Knigge ist ein ruhiger Begleiter für Dates und heikle Situationen. Erstes Date, Eltern kennenlernen, Small Talk, Tisch und die Nachricht danach. Ohne Konto, ohne Werbung, ohne Abo.">
+  <meta name="theme-color" content="#121416">
+  <meta name="color-scheme" content="dark light">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Knigge">
+  <meta property="og:title" content="Knigge: Begleiter für Dates und heikle Situationen">
+  <meta property="og:description" content="Situationen durchspielen, kurz entscheiden, sofort Rückmeldung bekommen. Ohne Konto, ohne Werbung, ohne Abo.">
+  <meta property="og:image" content="assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Knigge: Gute Manieren für die Momente, die zählen. Daneben ein Screenshot der App.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
+  <link rel="preload" href="assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/screenshots/date-feedback-dark.png" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('knigge-theme');
+      if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+    } catch (e) {}
+    if (document.documentElement.dataset.theme === 'light') {
+      document.querySelector('meta[name="theme-color"]').content = '#F5F2EC';
+    }
+  </script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <header class="site-header">
+    <div class="shell header-bar">
+      <a class="brand" href="#top" aria-label="Knigge, nach oben">
+        <span class="brand-mark" aria-hidden="true">K</span>
+        <span class="brand-name">Knigge</span>
+      </a>
+      <nav class="site-nav" aria-label="Hauptnavigation">
+        <a href="#situationen">Situationen</a>
+        <a href="#ausprobieren">Ausprobieren</a>
+        <a href="#ablauf">Ablauf</a>
+        <a href="#preis">Preis</a>
+        <a href="#privatsphaere">Privatsphäre</a>
+      </nav>
+      <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Zu hellem Erscheinungsbild wechseln">
+        <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path d="M20.2 14.6A8.6 8.6 0 0 1 9.4 3.8a8.6 8.6 0 1 0 10.8 10.8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+        </svg>
+        <span class="theme-label" id="theme-label">Hell</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- Hero -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="shell hero-layout">
+        <div class="hero-copy">
+          <p class="status-pill"><span class="status-dot" aria-hidden="true"></span>In Entwicklung</p>
+          <h1 class="hero-title" id="hero-title">Gute Manieren für die <em>Momente, die zählen.</em></h1>
+          <p class="hero-lead">Knigge ist ein ruhiger Begleiter für Dates und heikle Situationen. Du spielst kurze Situationen durch, wählst eine Antwort und bekommst sofort Rückmeldung.</p>
+          <div class="hero-actions">
+            <a class="button button--solid" href="#ausprobieren">Situation ausprobieren</a>
+            <a class="button button--ghost" href="#ablauf">So funktioniert die App</a>
+          </div>
+          <p class="hero-topics">Erstes Date, Eltern kennenlernen, Geschwister, Geschäftsessen, Small Talk, Tisch, Geschenk und die Nachricht danach.</p>
+        </div>
+
+        <figure class="hero-figure">
+          <div class="phone phone--hero">
+            <img src="assets/screenshots/date-feedback-dark.png" width="390" height="844" alt="Screenshot der Knigge-App im dunklen Design: Szene Erstes Date, Schritt 1 von 8. Die gewählte Antwort ist mit Rückmeldung Das passt gut markiert." fetchpriority="high" decoding="async">
+          </div>
+          <figcaption>Echter Screenshot aus der App: Erstes Date, Schritt 1 von 8.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Situationen -->
+    <section class="section" id="situationen" aria-labelledby="situationen-title">
+      <div class="shell">
+        <div class="section-head">
+          <p class="eyebrow">Situationen</p>
+          <h2 id="situationen-title">Sechs Situationen, <em>Schritt für Schritt.</em></h2>
+          <p class="section-lead">Jede Szene besteht aus sieben oder acht Momenten. Du liest den Moment, wählst eine von drei Möglichkeiten und erfährst sofort, ob deine Wahl gut passt, gemischt wirkt oder keine gute Idee war. Die Begründung steht direkt dabei.</p>
+        </div>
+
+        <ul class="scene-grid">
+          <li class="scene-card">
+            <span class="scene-num" aria-hidden="true">01</span>
+            <h3>Erstes Date</h3>
+            <p>Kaffee, Gespräch, Abschied. Acht kleine Entscheidungen.</p>
+            <span class="scene-meta">8 Schritte und Spickzettel</span>
+          </li>
+          <li class="scene-card">
+            <span class="scene-num" aria-hidden="true">02</span>
+            <h3>Ihre Eltern treffen</h3>
+            <p>Ein Abendessen. Acht Momente, die den Ton machen.</p>
+            <span class="scene-meta">8 Schritte und Spickzettel</span>
+          </li>
+          <li class="scene-card">
+            <span class="scene-num" aria-hidden="true">03</span>
+            <h3>Geschwister und Familie</h3>
+            <p>Der Bruder testet dich, die Schwester fragt nach.</p>
+            <span class="scene-meta">7 Schritte und Spickzettel</span>
+          </li>
+          <li class="scene-card">
+            <span class="scene-num" aria-hidden="true">04</span>
+            <h3>Geschäftsessen mit Vorgesetzten</h3>
+            <p>Abendessen mit deiner Führungskraft und dem Team.</p>
+            <span class="scene-meta">8 Schritte und Spickzettel</span>
+          </li>
+          <li class="scene-card">
+            <span class="scene-num" aria-hidden="true">05</span>
+            <h3>Telefonat mit einer fremden Firma</h3>
+            <p>Durchstellen, weiterverbinden, zurückrufen.</p>
+            <span class="scene-meta">8 Schritte und Spickzettel</span>
+          </li>
+          <li class="scene-card">
+            <span class="scene-num" aria-hidden="true">06</span>
+            <h3>Hotel oder Restaurant als Gast</h3>
+            <p>Ankommen, bestellen, reklamieren, Trinkgeld.</p>
+            <span class="scene-meta">8 Schritte und Spickzettel</span>
+          </li>
+        </ul>
+
+        <div class="extras">
+          <div class="extra">
+            <h3>Spickzettel</h3>
+            <p>Zu jeder Szene: neun Abschnitte von Anziehen über Tisch und Bezahlen bis zur Nachricht am Tag danach. Jeden Satz kopierst du mit einem Tipp.</p>
+          </div>
+          <div class="extra">
+            <h3>Üben</h3>
+            <p>96 Karten mit einer Situation und der passenden Formulierung. Was dir schwerfällt, kommt öfter. 15 Themen von Geschenke bis Konflikt im Freundeskreis.</p>
+          </div>
+          <div class="extra">
+            <h3>Quiz und Prüfung</h3>
+            <p>Zehn kurze Quizfragen mit sofortiger Rückmeldung. Die Prüfung stellt 20 Zufallsfragen und wertet am Ende aus.</p>
+          </div>
+          <div class="extra">
+            <h3>Nachtlesen</h3>
+            <p>Eine Karte für den Tag und drei für den Abend. Große Schrift, ruhiger Ton.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interaktiv -->
+    <section class="section section--band" id="ausprobieren" aria-labelledby="ausprobieren-title">
+      <div class="shell demo-layout">
+        <div class="section-head">
+          <p class="eyebrow">Ausprobieren</p>
+          <h2 id="ausprobieren-title">Drei Schritte, <em>echt aus der App.</em></h2>
+          <p class="section-lead">So fühlt sich eine Szene an. Die Fragen und Antworten unten stammen aus „Erstes Date“. In der App geht die Szene über acht Schritte.</p>
+        </div>
+
+        <div class="demo" id="demo">
+          <div id="demo-root"></div>
+          <p class="demo-note">Kurze Ausschnitte aus der App. Antworten kannst du hier gefahrlos testen.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ablauf -->
+    <section class="section" id="ablauf" aria-labelledby="ablauf-title">
+      <div class="shell">
+        <div class="section-head">
+          <p class="eyebrow">Ablauf</p>
+          <h2 id="ablauf-title">In vier Schritten <em>sicher im Moment.</em></h2>
+        </div>
+
+        <ol class="steps">
+          <li class="step">
+            <div class="step-copy">
+              <span class="step-num" aria-hidden="true">1</span>
+              <h3>Situation wählen</h3>
+              <p>Erstes Date, Eltern kennenlernen, Geschäftsessen, Telefonat oder Gast im Restaurant. Wenn du es eilig hast, suchst du nach einem Stichwort wie Geschenk oder bezahlen.</p>
+            </div>
+            <figure class="step-figure">
+              <div class="phone"><img src="assets/screenshots/home-dark.png" width="390" height="844" alt="Startseite der App im dunklen Design mit Suche, Nachtlesen, Üben und der Liste der Szenen." decoding="async"></div>
+              <figcaption>Startseite mit Suche, Üben und Szenen.</figcaption>
+            </figure>
+          </li>
+          <li class="step step--flip">
+            <div class="step-copy">
+              <span class="step-num" aria-hidden="true">2</span>
+              <h3>Entscheiden und Rückmeldung bekommen</h3>
+              <p>Du wählst eine von drei Möglichkeiten und siehst sofort, was deine Wahl bewirkt. Die Rückmeldung sagt dir, warum ein Satz passt, gemischt ankommt oder keine gute Idee ist. Zurück kannst du jederzeit.</p>
+            </div>
+            <figure class="step-figure">
+              <div class="phone"><img src="assets/screenshots/parents-feedback-light.png" width="390" height="844" alt="Szene Ihre Eltern treffen im hellen Design: Schritt 1 von 8 mit drei Antworten und grüner Rückmeldung Das passt gut." decoding="async"></div>
+              <figcaption>Ihre Eltern treffen, Schritt 1 von 8, im hellen Design.</figcaption>
+            </figure>
+          </li>
+          <li class="step">
+            <div class="step-copy">
+              <span class="step-num" aria-hidden="true">3</span>
+              <h3>Nachlesen und üben</h3>
+              <p>Der Spickzettel fasst jeden Schritt in kurzen Sätzen zusammen. Mit Übungskarten festigst du die Formulierungen. Schwierige Karten kommen öfter, deine Markierungen bleiben gespeichert.</p>
+            </div>
+            <figure class="step-figure">
+              <div class="phone"><img src="assets/screenshots/practice-answer-light.png" width="390" height="844" alt="Übungskarte mit der Situation am Telefon, der passenden Formulierung und dem Abschnitt Warum das hilft." decoding="async"></div>
+              <figcaption>Übungskarte mit Formulierung und Begründung.</figcaption>
+            </figure>
+          </li>
+          <li class="step step--flip">
+            <div class="step-copy">
+              <span class="step-num" aria-hidden="true">4</span>
+              <h3>Fortschritt bleibt auf deinem Gerät</h3>
+              <p>Abgeschlossene Szenen, Kartenstände und dein Quiz-Bestwert werden lokal gespeichert. Wenn du das Gerät wechselst, schreibst du deine Sicherung als Datei und liest sie dort wieder ein.</p>
+            </div>
+            <figure class="step-figure">
+              <div class="phone"><img src="assets/screenshots/settings-dark.png" width="390" height="844" alt="Einstellungen der App im dunklen Design: Sprache, Darstellung, Textgröße 100 und 150 Prozent, Nachtlesen und Sicherung." decoding="async"></div>
+              <figcaption>Einstellungen mit Sprache, Design, Textgröße und Sicherung.</figcaption>
+            </figure>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Preis -->
+    <section class="section section--band" id="preis" aria-labelledby="preis-title">
+      <div class="shell">
+        <div class="section-head">
+          <p class="eyebrow">Preis</p>
+          <h2 id="preis-title">Kostenlos zum Start. <em>Pakete einmalig.</em></h2>
+          <p class="section-lead">So ist der Preis geplant. Der Kern der App kostet nichts. Einzelne Situationen wie Erstes Date oder Eltern kennenlernen kommen als Paket einmalig dazu. Kein Abo, keine Folgekosten.</p>
+        </div>
+
+        <div class="price-grid">
+          <article class="price-card">
+            <p class="price-tag">Kern</p>
+            <p class="price-value">0 €</p>
+            <p class="price-sub">Kostenlos, ohne Konto</p>
+            <ul>
+              <li>Grundfunktionen der App</li>
+              <li>Ohne Werbung und ohne Tracking</li>
+              <li>Funktioniert offline</li>
+            </ul>
+          </article>
+          <article class="price-card price-card--accent">
+            <p class="price-tag">Situationen-Pakete</p>
+            <p class="price-value">Einmalig</p>
+            <p class="price-sub">Einmal zahlen, dauerhaft behalten</p>
+            <ul>
+              <li>Zum Beispiel Erstes Date</li>
+              <li>Zum Beispiel Eltern kennenlernen</li>
+              <li>Kein Abo, keine versteckten Kosten</li>
+            </ul>
+          </article>
+        </div>
+        <p class="price-note">Die App ist in Entwicklung. Der endgültige Preis und der genaue Umfang der Pakete stehen noch nicht fest. Sobald sie im Store ist, steht der Preis hier.</p>
+      </div>
+    </section>
+
+    <!-- Privatsphäre -->
+    <section class="section" id="privatsphaere" aria-labelledby="privatsphaere-title">
+      <div class="shell privacy-layout">
+        <div class="section-head">
+          <p class="eyebrow">Privatsphäre</p>
+          <h2 id="privatsphaere-title">Alles bleibt <em>auf deinem Handy.</em></h2>
+          <p class="section-lead">Knigge braucht kein Konto und keine Verbindung. Dein Fortschritt, deine Favoriten und deine Einstellungen liegen lokal auf dem Gerät.</p>
+        </div>
+
+        <ul class="privacy-list">
+          <li>
+            <h3>Kein Konto</h3>
+            <p>Du legst keinen Account an und gibst keine E-Mail-Adresse ein.</p>
+          </li>
+          <li>
+            <h3>Keine Werbung</h3>
+            <p>Die App zeigt keine Anzeigen und sendet keine Nutzungsdaten. Sie funktioniert im Flugmodus.</p>
+          </li>
+          <li>
+            <h3>Kein Abo</h3>
+            <p>Es gibt kein Abo und keine wiederkehrenden Zahlungen.</p>
+          </li>
+          <li>
+            <h3>Sicherung nur, wenn du willst</h3>
+            <p>Du speicherst deinen Stand als Datei auf dem Gerät und lädst ihn dort wieder ein. Ein Löschen des Fortschritts fragt vorher nach.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Entwicklung -->
+    <section class="section section--status" id="entwicklung" aria-labelledby="entwicklung-title">
+      <div class="shell status-panel">
+        <div>
+          <p class="eyebrow">Stand</p>
+          <h2 id="entwicklung-title">Knigge ist <em>noch in Entwicklung.</em></h2>
+          <p>Die App ist in keinem Store. Solange es nichts herunterzuladen gibt, findest du hier auch keinen Download-Knopf. Deutsch und Englisch, hell und dunkel, Textgröße 100 oder 150 Prozent und große Schaltflächen sind schon eingebaut.</p>
+        </div>
+        <div class="status-actions">
+          <a class="button button--ghost" href="https://github.com/LuciusLucarnus/Knigge" rel="noopener">Quellcode auf GitHub</a>
+          <p class="status-fine">Kein Store, kein Newsletter, keine Warteliste.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-bar">
+      <a class="brand" href="#top" aria-label="Knigge, nach oben">
+        <span class="brand-mark" aria-hidden="true">K</span>
+        <span class="brand-name">Knigge</span>
+      </a>
+      <p class="footer-lines"><span>Keine Werbung.</span> <span>Kein Konto.</span> <span>Kein Abo.</span></p>
+      <p class="footer-fine">Ein privates Projekt. Alle Screenshots zeigen die aktuelle Entwicklungsversion.</p>
+    </div>
+  </footer>
+</body>
+</html>
