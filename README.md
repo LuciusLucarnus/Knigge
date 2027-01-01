@@ -8,6 +8,9 @@ A calm etiquette app for dating and meeting people. Short, practical, interactiv
 - **Practice.** Small quizzes with feedback, so you remember the good move next time.
 - Everything offline on the device.
 
+## Setup
+Run `npm install`. It creates `package-lock.json`; the lock file is not part of this repository.
+
 ## Principles
 - One app, one job, kept separate from the other apps.
 - Calm design, light and dark, German and English, large tap targets.
