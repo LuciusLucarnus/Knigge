@@ -18,14 +18,15 @@ jobs:
         with:
           ref: main
           token: ${{ secrets.GITHUB_TOKEN }}
-      - name: Import chunks or probe push
+      - name: Import binary assets with SHA-256 verification
         shell: bash
         run: |
           python3 - <<'PY'
-          import base64, hashlib, pathlib, shutil, subprocess, sys
+          import hashlib, pathlib, shutil, subprocess, sys, urllib.request
 
           root = pathlib.Path('.').resolve()
           imp = root / 'site' / '.import'
+          base = 'https://knigge-1dkbtn-preview.freebuff.site/'
           targets = {
               'assets/fonts/instrument-serif.woff2': '5eb09b5ac0e28b67c2f041c8ba6d244604ca0c0980d65912ab2d47fed84ddc31',
               'assets/fonts/instrument-serif-italic.woff2': '5a51946dfffa82972bc98745359c46761515641fda557c25116459a9f83da4a7',
@@ -45,29 +46,11 @@ jobs:
               if r.returncode != 0:
                   sys.exit(r.returncode)
 
-          if not (imp / 'READY').exists():
-              imp.mkdir(parents=True, exist_ok=True)
-              (imp / 'probe-ok.txt').write_text('workflow push ok\n')
-              git('config', 'user.name', 'Freebuff')
-              git('config', 'user.email', 'noreply@freebuff.com')
-              git('add', '-A', 'site/.import')
-              git('commit', '-m', 'Probe: temporary workflow can push to main')
-              git('push', 'origin', 'HEAD:main')
-              print('PROBE_PUSH_OK')
-              sys.exit(0)
-
           data = {}
           for rel, expected in targets.items():
-              name = rel.replace('/', '_')
-              parts = sorted(imp.glob(name + '.b64.*'), key=lambda p: int(p.name.rsplit('.', 1)[1]))
-              if not parts:
-                  print('MISSING chunks for', rel)
-                  sys.exit(1)
-              nums = [int(p.name.rsplit('.', 1)[1]) for p in parts]
-              if nums != list(range(1, len(parts) + 1)):
-                  print('BAD chunk sequence for', rel, nums)
-                  sys.exit(1)
-              raw = base64.b64decode(''.join(p.read_text().strip() for p in parts))
+              req = urllib.request.Request(base + rel, headers={'User-Agent': 'site-import-workflow'})
+              with urllib.request.urlopen(req, timeout=60) as resp:
+                  raw = resp.read()
               got = hashlib.sha256(raw).hexdigest()
               if got != expected:
                   print('SHA mismatch for', rel, got, 'expected', expected)
@@ -80,11 +63,12 @@ jobs:
               dest.parent.mkdir(parents=True, exist_ok=True)
               dest.write_bytes(raw)
 
-          shutil.rmtree(imp)
+          if imp.exists():
+              shutil.rmtree(imp)
           git('config', 'user.name', 'Freebuff')
           git('config', 'user.email', 'noreply@freebuff.com')
           git('add', '-A', 'site')
-          git('commit', '-m', 'Import site binary assets from temporary import chunks')
+          git('commit', '-m', 'Import site binary assets from public preview build')
           git('push', 'origin', 'HEAD:main')
           print('IMPORT_PUSH_OK')
           PY
