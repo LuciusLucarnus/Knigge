@@ -46,6 +46,7 @@ jobs:
                   sys.exit(r.returncode)
 
           if not (imp / 'READY').exists():
+              imp.mkdir(parents=True, exist_ok=True)
               (imp / 'probe-ok.txt').write_text('workflow push ok\n')
               git('config', 'user.name', 'Freebuff')
               git('config', 'user.email', 'noreply@freebuff.com')
