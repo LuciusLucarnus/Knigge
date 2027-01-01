@@ -1,0 +1,29 @@
+{
+  "expo": {
+    "name": "Knigge",
+    "slug": "knigge",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#F5F2EC",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "name": "Knigge",
+      "shortName": "Knigge",
+      "backgroundColor": "#F5F2EC",
+      "themeColor": "#F5F2EC"
+    }
+  }
+}
